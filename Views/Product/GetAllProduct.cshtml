@@ -1,0 +1,28 @@
+﻿<table class="table table-hover border">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Adı</th>
+            <th>Qiyməti</th>
+            <th class="text-center">Əməliyyatlar</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Price ₼</td>
+                <td class="text-center">
+                    <a asp-action="EditProduct" asp-route-id="@item.Id" class="btn btn-sm btn-warning" style="cursor: pointer;">Redaktə</a>
+
+                    <form asp-action="DeleteProduct" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-sm btn-danger" style="cursor: pointer;" onclick="return confirm('Silmək istədiyinizə əminsiniz?')">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

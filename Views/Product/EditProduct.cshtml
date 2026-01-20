@@ -1,0 +1,42 @@
+﻿@using FirstHwASP.Models.Entities
+@model Product
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-warning">
+                <div class="card-header bg-warning text-dark text-center">
+                    <h4 class="mb-0">Məhsulu Redaktə Et</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="EditProduct" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Məhsul ID (Dəyişdirilə bilməz)</label>
+                            <input class="form-control bg-light" value="@Model.Id" disabled />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-bold">Yeni Ad</label>
+                            <input asp-for="Name" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Price" class="form-label fw-bold">Yeni Qiymət</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₼</span>
+                                <input asp-for="Price" type="number" step="0.01" class="form-control" required />
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a asp-action="GetAllProduct" class="btn btn-secondary px-4" style="cursor: pointer;">Ləğv et</a>
+                            <button type="submit" class="btn btn-warning px-4" style="cursor: pointer;">Yadda Saxla</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
